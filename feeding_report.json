@@ -1,0 +1,35 @@
+{
+  "matched": 264,
+  "tatadex": 260,
+  "donatmania": 4,
+  "base_missing": [
+    "Buddi",
+    "Heliabloom",
+    "Scrawurst",
+    "Scribbadger",
+    "Sharpup",
+    "Sketchund",
+    "Solaflora",
+    "Sunfleur"
+  ],
+  "review": [
+    "Anglerbear",
+    "Blizzgrizz",
+    "Frugagon",
+    "Frugantuan",
+    "Frugatoad",
+    "Frugling",
+    "Pandagrand",
+    "Pandaroo",
+    "Pandaroot",
+    "Pandarrior",
+    "Polarpaw",
+    "Snowcub",
+    "Voltkit",
+    "Voltling",
+    "Voltreaver",
+    "Voltverine"
+  ],
+  "missing": [],
+  "note": "Fan sources; not verified against game. Preserve source-specific star gates."
+}
