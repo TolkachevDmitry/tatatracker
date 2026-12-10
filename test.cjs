@@ -22,4 +22,13 @@ eq(get(`(()=>{const l=find('ashlarva'),e=cleanEntry({stage:2,stars:20,feed:4,gra
 eq(get(`(()=>{const l=find('kittazap'),e=cleanEntry({stage:2,stars:21,feed:0,grades:{DEF:'B'}},l);return feedResolution(l,e).level})()`),5);
 eq(get(`(()=>{const l=find('kittazap'),e=cleanEntry({stage:2,stars:21,feed:6,points:100,grades:{DEF:'B'}},l);return resolvedFood(l,e,7)})()`),540);
 eq(get(`(()=>{const l=find('kittazap'),e=cleanEntry({stage:2,stars:21,feed:6,grades:{ATK:'B'}},l);return status(l,e).feedOK})()`),true);
+// Inventory is a separate stock balance, never trial progress.
+eq(get(`(()=>{extras.inventory.rod=3000;return resourceBalance('Удочки',4000).short})()`),1000);
+eq(get(`(()=>{extras.inventory.torch=7000;return resourceBalance('Факелы',6000).surplus})()`),1000);
+eq(get(`resourceKey('Боеприпасы')`),'ammo');eq(get(`resourceKey('Зомби-шутер')`),'ammo');
+eq(get(`resourceKey('Клетки сокровищ')`),null);
+eq(get(`(()=>{extras.inventory={'fire-30':20,'fire-10':10,'fire-5':4,cookie:10,'water-30':1000};return foodStock(find('ashlarva'),1180).points})()`),730);
+eq(get(`foodStock(find('ashlarva'),1180).plan.left`),450);
+eq(get(`foodStock(find('ashlarva'),0).plan.feeds`),0);
+eq(get(`(()=>{extras.inventory.rod=999999;const l=find('sealing'),e=cleanEntry({stage:2,stars:36,feed:8,progress:{'2-0-0':2000}},l);return status(l,e).groups[0]})()`),false);
 console.log('PASS:',count+checks,'assertions (all 193 transitions, thresholds, alternatives, feeding, migration, inventory arithmetic).');
