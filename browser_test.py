@@ -4,7 +4,7 @@ p=Path(__file__).parent
 h=(p/'index.html').read_text();
 for f in ['data.js','legacy.js','app.js']:
  h=h.replace(f'<script src="{f}"></script>', '<script>'+ (p/f).read_text().replace('</script','<\\/script')+'</script>')
-(p.parent/'TataTracker-v1.0-RC.html').write_text(h)
+(p.parent/'TataTracker-v1.3.html').write_text(h)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
  page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
@@ -14,16 +14,16 @@ with sync_playwright() as pw:
  assert page.locator('.catalog-card').count()==71
  page.locator('#search').fill('Bastogard');assert page.locator('.catalog-card').count()==1
  page.locator('.catalog-card').click();page.locator('[data-action=add]').click();assert page.locator('[data-field=stars]').count()==1
- page.locator('[data-field=stage]').select_option('2');page.wait_for_timeout(300);page.locator('[data-field=stars]').fill('36');page.locator('[data-field=stars]').press('Tab');page.wait_for_timeout(300);assert page.locator('[data-field=stars]').input_value()=='36'
+ page.locator('[data-field=starRank]').select_option('21');page.wait_for_timeout(300);page.locator('[data-field=starProgress]').fill('4');page.locator('[data-field=starProgress]').press('Tab');page.wait_for_timeout(300);assert 'Ещё 3 копий' in page.locator('.star-progress').inner_text();assert '4/7' in page.locator('.star-progress').inner_text();assert page.evaluate('JSON.parse(localStorage.getItem("tatatracker-v2")).entries.gopher.starProgress')==4;assert page.locator('.detail img').first.get_attribute('src').startswith(('https://clashofcritters.wiki.gg/','https://raw.githubusercontent.com/','https://clashofcrittersbr.github.io/')) if page.locator('.detail img').count() else True;page.locator('[data-field=stage]').select_option('2');page.wait_for_timeout(300);page.locator('[data-field=stars]').fill('36');page.locator('[data-field=stars]').press('Tab');page.wait_for_timeout(300);assert page.locator('[data-field=stars]').input_value()=='36'
  page.locator('[data-tab=inventory]').click();page.locator('[data-inv=rock-30]').fill('99');page.locator('[data-inv=rock-30]').press('Tab');page.locator('[data-tab=planner]').click();assert 'Распределение еды' in page.locator('#app').inner_text()
- page.locator('[data-tab=tools]').click();page.locator('[data-ev-m="5"]').fill('12');assert page.locator('#ev5').inner_text()=='9\xa0600' or page.locator('#ev5').inner_text().replace(' ','').replace('\xa0','')=='9600'
+ page.locator('[data-tab=tools]').click();page.locator('#cFrom').fill('21');page.locator('#cTo').fill('24');page.locator('#cProgress').fill('4');assert 'До цели 17' in page.locator('#copyOutput').inner_text();page.locator('[data-ev-m="5"]').fill('12');assert page.locator('#ev5').inner_text()=='9\xa0600' or page.locator('#ev5').inner_text().replace(' ','').replace('\xa0','')=='9600'
  page.locator('[data-tab=settings]').click();page.locator('#themeSelect').select_option('light');assert page.locator('html').get_attribute('data-theme')=='light'
  page.locator('[data-tab=collection]').click();assert page.locator('.catalog-card').count()==1
  page.locator('.catalog-card').click();page.locator('[data-field=feed]').fill('8');page.locator('[data-field=feed]').press('Tab');page.wait_for_timeout(300)
  page.locator('[data-progress="2-0-1"]').fill('7200');page.locator('[data-progress="2-0-1"]').press('Tab');page.wait_for_timeout(300)
  page.locator('[data-progress="2-1-0"]').fill('50');page.locator('[data-progress="2-1-0"]').press('Tab');page.wait_for_timeout(300)
  assert page.locator('[data-action=evolve]').count()==1
- page.evaluate('window.scrollTo(0,0)');page.screenshot(path=str(p.parent/'TataTracker-preview.png'))
+ page.evaluate('window.scrollTo(0,0)');page.screenshot(path=str(p.parent/'TataTracker-v1.3-preview.png'))
  page.locator('summary').click();page.locator('[name=stars]').fill('35');page.locator('[name=confirm]').check();page.locator('#overrideForm button[type=submit]').click();assert page.locator('[data-action=evolve]').count()==0
  assert page.evaluate('JSON.parse(localStorage.getItem("tatatracker-v2")).entries.gopher.feed')==8
  page.locator('[data-tab=tools]').click();page.locator('[name=name]').fill('Уютная ферма');page.locator('[name=date]').fill('2026-12-20');page.locator('#eventForm button').click();assert 'Уютная ферма' in page.locator('#app').inner_text()
