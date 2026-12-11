@@ -31,4 +31,9 @@ eq(get(`(()=>{extras.inventory={'fire-30':20,'fire-10':10,'fire-5':4,cookie:10,'
 eq(get(`foodStock(find('ashlarva'),1180).plan.left`),450);
 eq(get(`foodStock(find('ashlarva'),0).plan.feeds`),0);
 eq(get(`(()=>{extras.inventory.rod=999999;const l=find('sealing'),e=cleanEntry({stage:2,stars:36,feed:8,progress:{'2-0-0':2000}},l);return status(l,e).groups[0]})()`),false);
-console.log('PASS:',count+checks,'assertions (all 193 transitions, thresholds, alternatives, feeding, migration, inventory arithmetic).');
+// Readiness is distinct from completing all event requirements.
+const prepChecks=get(`(()=>{let n=0;for(const l of DATA){for(let i=0;i<l.steps.length;i++){const s=l.steps[i],e=cleanEntry({stage:i,stars:s.stars,feed:s.feed??(s.relative||0),start:0,progress:{}},l);let t=status(l,e);if(t.eventReady!==(s.complete&&t.starOK&&t.feedOK&&s.groups.length>0))throw Error(l.id+' event readiness');n++;if(t.ready&&t.eventReady)throw Error('overlap');n++;e.stars=s.stars-1;if(status(l,e).eventReady)throw Error('star gate');n++;e.stars=s.stars;s.groups.forEach((g,j)=>e.progress[i+'-'+j+'-0']=g[0].target);if(status(l,e).eventReady)throw Error('completed event');n++;}}return n})()`);
+eq(get(`(()=>{const l=find('ashlarva'),e=cleanEntry({stage:2,stars:36,feed:7},l);return status(l,e).eventReady})()`),true);
+eq(get(`(()=>{const l=find('ashlarva'),e=cleanEntry({stage:2,stars:36,feed:6},l);return status(l,e).eventReady})()`),false);
+eq(get(`(()=>{const l=find('ashlarva'),e=cleanEntry({stage:3,stars:36,feed:7},l);return status(l,e).eventReady})()`),false);
+console.log('PASS:',count+checks+prepChecks,'assertions (all 193 transitions, thresholds, alternatives, feeding, migration, inventory arithmetic).');
